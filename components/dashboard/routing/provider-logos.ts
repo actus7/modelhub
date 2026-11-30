@@ -8,7 +8,6 @@ const PROVIDERS_WITH_LOGO = new Set([
   "deepseek",
   "fireworks",
   "gateway",
-  "githubmodels",
   "googleaistudio",
   "groq",
   "huggingface",

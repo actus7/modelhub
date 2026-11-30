@@ -11,6 +11,11 @@ function model(id: string, name: string, flags: ModelFlags = {}): ProviderModel 
 /**
  * Todos os provedores do ModelHub. Cada um precisa expor uma API
  * OpenAI-compatível em `baseUrl` com autenticação Bearer.
+ *
+ * Catálogo de provedores e modelos grátis revisado em 2026-11-30 a partir de
+ * decolua/9router (open-sse/providers/registry) e tashfeenahmed/freellmapi
+ * (server/src/providers e freellmapi.co/models). Os modelos abaixo são só
+ * sementes; a lista real vem de `GET {baseUrl}/models`.
  */
 export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
   {
@@ -21,8 +26,8 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
     keyPlaceholder: "sk-...",
     signupUrl: "https://platform.openai.com/api-keys",
     models: [
-      model("gpt-4.1-mini", "GPT-4.1 mini", { images: true }),
-      model("gpt-4.1", "GPT-4.1", { images: true }),
+      model("gpt-5.4-mini", "GPT-5.4 mini", { images: true }),
+      model("gpt-5.5", "GPT-5.5", { images: true }),
     ],
   },
   {
@@ -32,7 +37,10 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
     apiKeyEnv: "GOOGLE_AI_STUDIO_API_KEY",
     keyPlaceholder: "AIza...",
     signupUrl: "https://aistudio.google.com/apikey",
-    models: [model("gemini-2.5-flash", "Gemini 2.5 Flash", { images: true, fast: true })],
+    models: [
+      model("gemini-3.8-flash", "Gemini 3.8 Flash", { images: true, fast: true }),
+      model("gemini-3.1-flash-lite", "Gemini 3.1 Flash Lite", { images: true, fast: true }),
+    ],
   },
   {
     id: "gateway",
@@ -49,7 +57,10 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
     apiKeyEnv: "OPENROUTER_API_KEY",
     keyPlaceholder: "sk-or-...",
     signupUrl: "https://openrouter.ai/keys",
-    models: [model("openai/gpt-oss-20b:free", "GPT OSS 20B (free)")],
+    models: [
+      model("google/gemma-4-31b-it:free", "Gemma 4 31B (free)"),
+      model("nvidia/nemotron-3-ultra-550b-a55b:free", "Nemotron 3 Ultra 550B (free)"),
+    ],
   },
   {
     id: "groq",
@@ -58,15 +69,22 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
     apiKeyEnv: "GROQ_API_KEY",
     keyPlaceholder: "gsk_...",
     signupUrl: "https://console.groq.com/keys",
-    models: [model("llama-3.3-70b-versatile", "Llama 3.3 70B", { fast: true })],
+    models: [
+      model("openai/gpt-oss-120b", "GPT OSS 120B", { fast: true }),
+      model("llama-3.3-70b-versatile", "Llama 3.3 70B", { fast: true }),
+      model("qwen/qwen3-32b", "Qwen3 32B", { fast: true }),
+    ],
   },
   {
     id: "cerebras",
     label: "Cerebras",
     baseUrl: "https://api.cerebras.ai/v1",
     apiKeyEnv: "CEREBRAS_API_KEY",
-    signupUrl: "https://cloud.cerebras.ai/",
-    models: [model("llama3.1-8b", "Llama 3.1 8B", { tools: false, fast: true })],
+    signupUrl: "https://cloud.cerebras.ai/platform",
+    models: [
+      model("gpt-oss-120b", "GPT OSS 120B", { fast: true }),
+      model("zai-glm-4.7", "GLM-4.7", { fast: true }),
+    ],
   },
   {
     id: "mistral",
@@ -77,6 +95,7 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
     models: [
       model("mistral-small-latest", "Mistral Small"),
       model("codestral-latest", "Codestral"),
+      model("ministral-14b-latest", "Ministral 14B"),
     ],
   },
   {
@@ -87,8 +106,8 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
     keyPlaceholder: "sk-...",
     signupUrl: "https://platform.deepseek.com/api_keys",
     models: [
-      model("deepseek-chat", "DeepSeek V3"),
-      model("deepseek-reasoner", "DeepSeek R1", { tools: false, reasoning: true }),
+      model("deepseek-v4.1-flash", "DeepSeek V4.1 Flash"),
+      model("deepseek-v4-pro", "DeepSeek V4 Pro", { reasoning: true }),
     ],
   },
   {
@@ -104,7 +123,7 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
     label: "Fireworks AI",
     baseUrl: "https://api.fireworks.ai/inference/v1",
     apiKeyEnv: "FIREWORKS_API_KEY",
-    signupUrl: "https://app.fireworks.ai/login",
+    signupUrl: "https://fireworks.ai/account/api-keys",
     models: [model("accounts/fireworks/models/llama-v3p3-70b-instruct", "Llama 3.3 70B")],
   },
   {
@@ -113,10 +132,11 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
     baseUrl: "https://integrate.api.nvidia.com/v1",
     apiKeyEnv: "NVIDIA_NIM_API_KEY",
     keyPlaceholder: "nvapi-...",
-    signupUrl: "https://build.nvidia.com/explore/discover",
+    signupUrl: "https://build.nvidia.com/settings/api-keys",
     models: [
-      model("meta/llama-3.3-70b-instruct", "Llama 3.3 70B"),
-      model("openai/gpt-oss-120b", "GPT OSS 120B"),
+      model("z-ai/glm-5.3-flash", "GLM-5.3 Flash"),
+      model("nvidia/nemotron-3.5-lightning-30b-a3b", "Nemotron 3.5 Lightning", { fast: true }),
+      model("openai/gpt-oss-20b", "GPT OSS 20B"),
     ],
   },
   {
@@ -127,15 +147,6 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
     keyPlaceholder: "hf_...",
     signupUrl: "https://huggingface.co/settings/tokens",
     models: [model("meta-llama/Llama-3.1-8B-Instruct", "Llama 3.1 8B")],
-  },
-  {
-    id: "githubmodels",
-    label: "GitHub Models",
-    baseUrl: "https://models.inference.ai.azure.com",
-    apiKeyEnv: "GITHUB_TOKEN",
-    keyPlaceholder: "ghp_...",
-    signupUrl: "https://github.com/settings/tokens",
-    models: [model("gpt-4.1-mini", "GPT-4.1 mini", { images: true })],
   },
   {
     id: "perplexity",
@@ -161,8 +172,8 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
     baseUrl: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
     apiKeyEnv: "DASHSCOPE_API_KEY",
     keyPlaceholder: "sk-...",
-    signupUrl: "https://bailian.console.alibabacloud.com/",
-    models: [model("qwen-plus", "Qwen Plus"), model("qwen3-coder-plus", "Qwen3 Coder Plus")],
+    signupUrl: "https://modelstudio.console.alibabacloud.com/?apiKey=1",
+    models: [model("qwen3.5-plus", "Qwen3.5 Plus"), model("qwen3-coder-plus", "Qwen3 Coder Plus")],
   },
   {
     id: "qwentoken",
@@ -171,7 +182,7 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
     apiKeyEnv: "QWEN_TOKEN_PLAN_API_KEY",
     keyPlaceholder: "sk-sp-...",
     signupUrl: "https://home.qwencloud.com/api-keys",
-    models: [model("qwen3-coder-plus", "Qwen3 Coder Plus")],
+    models: [model("qwen3.8-max", "Qwen3.8 Max"), model("qwen3-coder-plus", "Qwen3 Coder Plus")],
   },
   {
     id: "zai",
@@ -179,24 +190,27 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
     baseUrl: "https://api.z.ai/api/paas/v4",
     apiKeyEnv: "ZAI_API_KEY",
     signupUrl: "https://z.ai/manage-apikey/apikey-list",
-    models: [model("glm-4.6", "GLM-4.6"), model("glm-4.5-air", "GLM-4.5 Air")],
+    models: [
+      model("glm-4.7-flash", "GLM-4.7 Flash (free)", { reasoning: true }),
+      model("glm-5.3", "GLM-5.3", { reasoning: true }),
+    ],
   },
   {
     id: "zaicoding",
     label: "Z.ai GLM Coding Plan",
-    baseUrl: "https://api.z.ai/api/paas/v4",
+    baseUrl: "https://api.z.ai/api/coding/paas/v4",
     apiKeyEnv: "ZAI_CODING_API_KEY",
     signupUrl: "https://z.ai/subscribe",
-    models: [model("glm-4.6", "GLM-4.6")],
+    models: [model("glm-5.3", "GLM-5.3", { reasoning: true })],
   },
   {
     id: "xiaomitoken",
     label: "Xiaomi MiMo Token Plan",
-    baseUrl: "https://api.xiaomimimo.com/v1",
+    baseUrl: "https://token-plan-sgp.xiaomimimo.com/v1",
     apiKeyEnv: "XIAOMI_TOKEN_PLAN_API_KEY",
     keyPlaceholder: "tp-...",
     signupUrl: "https://platform.xiaomimimo.com",
-    models: [model("mimo-v2.5-pro", "MiMo V2.5 Pro")],
+    models: [model("mimo-v2.6-pro", "MiMo V2.6 Pro")],
   },
   {
     id: "bytepluscoding",
@@ -204,7 +218,10 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
     baseUrl: "https://ark.ap-southeast.bytepluses.com/api/coding/v3",
     apiKeyEnv: "BYTEPLUS_CODING_API_KEY",
     signupUrl: "https://www.byteplus.com/en/activity/codingplan",
-    models: [model("ark-code-latest", "Ark Code Latest")],
+    models: [
+      model("ark-code-latest", "Ark Code Latest"),
+      model("seed-2-0-code-preview-260328", "Seed 2.0 Code Preview"),
+    ],
   },
   {
     id: "commandcode",
@@ -217,18 +234,21 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
   {
     id: "opencodezen",
     label: "OpenCode Zen",
-    baseUrl: "https://api.opencode.ai/v1",
+    baseUrl: "https://opencode.ai/zen/v1",
     apiKeyEnv: "OPENCODE_ZEN_API_KEY",
-    signupUrl: "https://opencode.ai",
-    models: [model("big-pickle-stealth", "Big Pickle Stealth")],
+    signupUrl: "https://opencode.ai/auth",
+    models: [
+      model("big-pickle", "Big Pickle"),
+      model("deepseek-v4.1-flash-free", "DeepSeek V4.1 Flash (free)"),
+    ],
   },
   {
     id: "opencodego",
     label: "OpenCode Go",
     baseUrl: "https://opencode.ai/zen/go/v1",
     apiKeyEnv: "OPENCODE_GO_API_KEY",
-    signupUrl: "https://opencode.ai",
-    models: [model("glm-5.1", "GLM-5.1", { reasoning: true })],
+    signupUrl: "https://opencode.ai/auth",
+    models: [model("glm-5.3", "GLM-5.3", { reasoning: true })],
   },
   {
     id: "opengateway",
@@ -243,7 +263,135 @@ export const PROVIDERS: readonly OpenAiCompatibleProvider[] = [
     label: "Ollama Cloud",
     baseUrl: "https://ollama.com/v1",
     apiKeyEnv: "OLLAMA_CLOUD_API_KEY",
-    signupUrl: "https://ollama.com",
-    models: [model("gpt-oss:120b", "GPT OSS 120B", { tools: false })],
+    signupUrl: "https://ollama.com/settings/keys",
+    models: [
+      model("gpt-oss:120b", "GPT OSS 120B", { tools: false }),
+      model("glm-5", "GLM 5", { reasoning: true }),
+    ],
+  },
+  // Provedores grátis (free tier recorrente, sem cartão) vindos do 9router/freellmapi.
+  {
+    id: "llm7",
+    label: "LLM7",
+    baseUrl: "https://api.llm7.io/v1",
+    apiKeyEnv: "LLM7_API_KEY",
+    signupUrl: "https://token.llm7.io",
+    models: [model("deepseek-v4.1-flash", "DeepSeek V4.1 Flash")],
+  },
+  {
+    // ponytail: GET /models responde no gateway sem /v1; o chat aceita o mesmo prefixo.
+    id: "kilo",
+    label: "Kilo Gateway",
+    baseUrl: "https://api.kilo.ai/api/gateway",
+    apiKeyEnv: "KILO_API_KEY",
+    signupUrl: "https://kilo.ai/dashboard?tab=apiKeys",
+    models: [model("kilo-auto/free", "Kilo Auto (free)")],
+  },
+  {
+    id: "agnes",
+    label: "Agnes AI",
+    baseUrl: "https://apihub.agnes-ai.com/v1",
+    apiKeyEnv: "AGNES_API_KEY",
+    signupUrl: "https://platform.agnes-ai.com",
+    models: [
+      model("agnes-2.5-flash", "Agnes 2.5 Flash", { reasoning: true }),
+      model("agnes-3.0-flash", "Agnes 3.0 Flash", { reasoning: true }),
+    ],
+  },
+  {
+    id: "poolside",
+    label: "Poolside",
+    baseUrl: "https://inference.poolside.ai/v1",
+    apiKeyEnv: "POOLSIDE_API_KEY",
+    signupUrl: "https://platform.poolside.ai/api-keys",
+    models: [
+      model("poolside/laguna-xs-2.1", "Laguna XS 2.1"),
+      model("poolside/laguna-s-2.1", "Laguna S 2.1"),
+    ],
+  },
+  {
+    id: "bazaarlink",
+    label: "BazaarLink",
+    baseUrl: "https://bazaarlink.ai/api/v1",
+    apiKeyEnv: "BAZAARLINK_API_KEY",
+    signupUrl: "https://bazaarlink.ai",
+    models: [model("auto:free", "Auto (free)")],
+  },
+  {
+    id: "aion",
+    label: "Aion Labs",
+    baseUrl: "https://api.aionlabs.ai/v1",
+    apiKeyEnv: "AION_API_KEY",
+    signupUrl: "https://aionlabs.ai",
+    models: [model("aion-labs/aion-3.0-mini", "Aion 3.0 Mini")],
+  },
+  {
+    id: "requesty",
+    label: "Requesty",
+    baseUrl: "https://router.requesty.ai/v1",
+    apiKeyEnv: "REQUESTY_API_KEY",
+    signupUrl: "https://app.requesty.ai/api-keys",
+    models: [model("google/gemma-4-31b-it", "Gemma 4 31B")],
+  },
+  {
+    id: "sealion",
+    label: "SEA-LION",
+    baseUrl: "https://api.sea-lion.ai/v1",
+    apiKeyEnv: "SEALION_API_KEY",
+    signupUrl: "https://playground.sea-lion.ai",
+    models: [model("aisingapore/Gemma-SEA-LION-v4-27B-IT", "Gemma SEA-LION v4 27B")],
+  },
+  {
+    id: "orcarouter",
+    label: "OrcaRouter",
+    baseUrl: "https://api.orcarouter.ai/v1",
+    apiKeyEnv: "ORCAROUTER_API_KEY",
+    keyPlaceholder: "sk-orca-...",
+    signupUrl: "https://orcarouter.ai",
+    models: [model("orcarouter/free", "OrcaRouter Auto (free)")],
+  },
+  {
+    id: "unorouter",
+    label: "UnoRouter",
+    baseUrl: "https://api.unorouter.com/v1",
+    apiKeyEnv: "UNOROUTER_API_KEY",
+    signupUrl: "https://unorouter.com",
+    models: [
+      model("glm-5.3-flash:free", "GLM-5.3 Flash (free)"),
+      model("glm-4.5-flash:free", "GLM-4.5 Flash (free)"),
+    ],
+  },
+  {
+    id: "powertokens",
+    label: "PowerTokens",
+    baseUrl: "https://api.powertokens.ai/v1",
+    apiKeyEnv: "POWERTOKENS_API_KEY",
+    signupUrl: "https://powertokens.ai",
+    models: [model("glm-4.7-flash", "GLM-4.7 Flash (free)", { reasoning: true })],
+  },
+  {
+    id: "cheapllm",
+    label: "cheapllm.shop",
+    baseUrl: "https://cheapllm.shop/v1",
+    apiKeyEnv: "CHEAPLLM_API_KEY",
+    signupUrl: "https://cheapllm.shop",
+    models: [model("deepseek-v4.1-flash-1017", "DeepSeek V4.1 Flash", { reasoning: true })],
+  },
+  {
+    id: "siliconflow",
+    label: "SiliconFlow",
+    baseUrl: "https://api.siliconflow.com/v1",
+    apiKeyEnv: "SILICONFLOW_API_KEY",
+    keyPlaceholder: "sk-...",
+    signupUrl: "https://cloud.siliconflow.com/account/ak",
+    models: [model("Qwen/Qwen3-8B", "Qwen3 8B (free)")],
+  },
+  {
+    id: "longcat",
+    label: "LongCat (Meituan)",
+    baseUrl: "https://api.longcat.chat/openai/v1",
+    apiKeyEnv: "LONGCAT_API_KEY",
+    signupUrl: "https://longcat.chat/platform",
+    models: [model("LongCat-Flash-Chat", "LongCat Flash Chat")],
   },
 ];
