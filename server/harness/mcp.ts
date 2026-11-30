@@ -2,6 +2,7 @@ import type { Prisma } from "../../generated/prisma/client";
 import { createHash } from "node:crypto";
 import type { HarnessToolRisk, JsonSchema } from "../../lib/harness/contracts";
 import { decryptCredential } from "../lib/crypto";
+import { CODE_MODE_MIN_TOOLS, createCodeModeTools } from "./code-mode";
 import { prisma } from "../lib/db";
 import { safeFetchPublicHttpUrl } from "./core-tools";
 import type { HarnessPlugin } from "./registry";
@@ -308,28 +309,44 @@ export async function createMcpPlugin(
           reason: "Unavailable on the current serverless infrastructure",
         }),
       ];
-      for (const entry of discovered) {
-        for (const tool of entry.tools) {
-          disposers.push(
-            registry.addTool({
-              name: safeMcpToolName(entry.server.name, tool.name),
-              description: tool.description ?? `MCP tool ${tool.name} from ${entry.server.name}`,
-              inputSchema: tool.inputSchema ?? { additionalProperties: true, type: "object" },
-              risk: mcpToolRisk(tool),
-              async execute(args, context) {
-                const called = await mcpRpc(
-                  entry.server,
-                  "tools/call",
-                  { arguments: args, name: tool.name },
-                  context.signal,
-                  entry.sessionId,
-                  context.operationId,
-                );
-                return called.result;
-              },
-            }),
-          );
-        }
+      const tools = discovered.flatMap((entry) =>
+        entry.tools.map((tool) => ({
+          description: tool.description ?? `MCP tool ${tool.name} from ${entry.server.name}`,
+          id: safeMcpToolName(entry.server.name, tool.name),
+          inputSchema: tool.inputSchema ?? { additionalProperties: true, type: "object" as const },
+          name: tool.name,
+          risk: mcpToolRisk(tool),
+          server: entry.server.name,
+          async call(args: Record<string, unknown>, signal: AbortSignal, operationId: string) {
+            const called = await mcpRpc(
+              entry.server,
+              "tools/call",
+              { arguments: args, name: tool.name },
+              signal,
+              entry.sessionId,
+              operationId,
+            );
+            return called.result;
+          },
+        })),
+      );
+      // Ferramentas destrutivas nunca entram no sandbox: seguem com aprovação por chamada.
+      const sandboxable = tools.filter((tool) => tool.risk !== "destructive");
+      const useCodeMode = sandboxable.length > CODE_MODE_MIN_TOOLS;
+      for (const tool of useCodeMode ? createCodeModeTools(sandboxable) : []) {
+        disposers.push(registry.addTool(tool));
+      }
+      for (const tool of tools) {
+        if (useCodeMode && tool.risk !== "destructive") continue;
+        disposers.push(
+          registry.addTool({
+            name: tool.id,
+            description: tool.description,
+            inputSchema: tool.inputSchema,
+            risk: tool.risk,
+            execute: (args, context) => tool.call(args, context.signal, context.operationId),
+          }),
+        );
       }
       return () => disposers.reverse().forEach((dispose) => dispose());
     },
