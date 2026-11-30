@@ -6,8 +6,8 @@ import Link from "next/link";
 import { authClient } from "@/lib/auth/client";
 import { Button } from "@/components/ui/button";
 
-const SIGN_IN_HREF = "/auth/sign-in?redirectTo=%2Fchat";
-const SIGN_UP_HREF = "/auth/sign-up?redirectTo=%2Fchat";
+export const SIGN_IN_HREF = "/auth/sign-in?redirectTo=%2Fchat";
+export const SIGN_UP_HREF = "/auth/sign-up?redirectTo=%2Fchat";
 
 /**
  * Client-side auth-aware CTA buttons for the landing page.

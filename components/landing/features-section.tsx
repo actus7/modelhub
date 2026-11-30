@@ -1,83 +1,56 @@
-import {
-  BrainCircuitIcon,
-  GlobeIcon,
-  KeyRoundIcon,
-  MessageSquareTextIcon,
-  PlugIcon,
-  ShieldCheckIcon,
-} from "lucide-react";
-
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-
-const features = [
+const FEATURES = [
   {
-    icon: GlobeIcon,
-    title: "Sem instalação",
+    title: "Compatível com OpenAI",
     description:
-      "Use direto no browser. Não precisa instalar nada na sua máquina — cadastre-se e comece a conversar.",
+      "Mesmo request, mesma resposta. Troque a base_url e o resto do código continua igual.",
   },
   {
-    icon: MessageSquareTextIcon,
-    title: "Chat Integrado",
+    title: "Chat com streaming",
     description:
-      "Interface de chat completa com suporte a streaming, histórico de conversas e troca de modelo em tempo real.",
+      "Respostas em tempo real, histórico de conversas e troca de modelo sem perder o contexto.",
   },
   {
-    icon: PlugIcon,
-    title: "API Compatível",
+    title: "Suas chaves, um lugar",
     description:
-      "Endpoint /v1/chat/completions compatível com a API da OpenAI. Substitua a base URL e use suas ferramentas favoritas.",
+      "Conecte as credenciais de cada provider uma vez. Elas ficam criptografadas no servidor, e você gera API keys próprias.",
   },
   {
-    icon: BrainCircuitIcon,
-    title: "Múltiplos Providers",
+    title: "Seguro por padrão",
     description:
-      "Conecte-se a OpenAI, Google, Groq, Mistral, DeepSeek, OpenRouter e qualquer API compatível com OpenAI — tudo em uma única plataforma.",
+      "Autenticação forte, sessões isoladas e proteção anti-abuso desde o primeiro acesso.",
   },
   {
-    icon: KeyRoundIcon,
-    title: "Gerenciamento de Chaves",
-    description:
-      "Crie API keys para acesso programático e armazene credenciais de providers de forma segura no servidor.",
-  },
-  {
-    icon: ShieldCheckIcon,
-    title: "Seguro por Padrão",
-    description:
-      "Autenticação robusta, credenciais criptografadas, sessões isoladas por usuário e proteção contra abusos.",
+    title: "Nada para instalar",
+    description: "Sem runtime, sem Docker, sem servidor. Abre no navegador ou responde por HTTP.",
   },
 ] as const;
 
 export function FeaturesSection() {
   return (
-    <section className="px-6 py-16 md:py-24">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-12 text-center">
-          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Tudo o que você precisa para trabalhar com IA
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            Uma plataforma completa para centralizar, gerenciar e consumir modelos de inteligência
-            artificial. Sem configuração complexa, sem dependências.
-          </p>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
-            <Card key={feature.title} className="border-border/60 bg-card/80 backdrop-blur">
-              <CardHeader>
-                <div className="mb-2 flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <feature.icon className="size-5" />
-                </div>
-                <CardTitle className="text-base">{feature.title}</CardTitle>
-                <CardDescription className="text-sm leading-relaxed">
-                  {feature.description}
-                </CardDescription>
-              </CardHeader>
-            </Card>
-          ))}
-        </div>
+    <section className="mx-auto grid max-w-7xl gap-12 px-6 py-24 md:py-32 lg:grid-cols-[5fr_7fr] lg:gap-20">
+      <div className="lg:sticky lg:top-28 lg:self-start">
+        <h2 className="max-w-md text-4xl leading-[1.04] font-light tracking-tighter text-balance sm:text-5xl">
+          Feito para quem <span className="font-extrabold">já tem código rodando.</span>
+        </h2>
+        <p className="mt-6 max-w-sm text-muted-foreground">
+          Nada de SDK novo, wrapper ou migração. O ModelHub fala o formato que seu projeto já
+          entende.
+        </p>
       </div>
+
+      <ol className="border-b">
+        {FEATURES.map((feature, index) => (
+          <li key={feature.title} className="grid grid-cols-[4.5rem_1fr] border-t py-8">
+            <span className="pt-1.5 font-mono text-sm text-muted-foreground">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <h3 className="text-2xl font-semibold tracking-tight">{feature.title}</h3>
+              <p className="mt-2 max-w-xl text-muted-foreground">{feature.description}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
