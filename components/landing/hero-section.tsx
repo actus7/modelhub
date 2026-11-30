@@ -1,48 +1,46 @@
-import { ActivityIcon, GlobeIcon, PlugIcon, SparklesIcon } from "lucide-react";
-
 import { AuthButtons } from "@/components/landing/auth-buttons";
-import { Badge } from "@/components/ui/badge";
+import { HeroCodeDiff } from "@/components/landing/hero-code-diff";
+import { DEMO_MODELS, PROVIDER_LABELS } from "@/components/landing/landing-data";
+import { Separator } from "@/components/ui/separator";
 
 export function HeroSection() {
+  const facts = [
+    { value: String(PROVIDER_LABELS.length), label: "providers" },
+    { value: "1", label: "linha alterada" },
+    { value: "R$ 0", label: "gratuito e open-source" },
+  ];
+
   return (
-    <section className="relative flex flex-col items-center gap-8 px-6 pt-24 pb-16 text-center md:pt-32 md:pb-24">
-      <Badge variant="secondary" className="gap-1.5 px-3 py-1 text-xs">
-        <SparklesIcon className="size-3" />
-        Hub de modelos de IA
-      </Badge>
-
-      <div className="flex max-w-3xl flex-col items-center gap-5">
-        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-          Todos os seus modelos de{" "}
-          <span className="bg-gradient-to-r from-primary to-chart-1 bg-clip-text text-transparent">
-            IA em um só lugar
-          </span>
+    <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 pt-16 pb-24 md:pt-24 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pb-32">
+      <div className="min-w-0">
+        <h1 className="text-5xl leading-[0.98] font-light tracking-tighter text-balance text-foreground sm:text-6xl xl:text-7xl">
+          Todos os modelos de IA. <span className="block font-extrabold">Uma base URL.</span>
         </h1>
-        <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Conecte, gerencie e converse com múltiplos modelos de inteligência artificial direto no
-          browser. API compatível com OpenAI, sem instalar nada.
+        <p className="mt-7 max-w-md text-lg leading-relaxed text-muted-foreground sm:text-xl">
+          Converse no navegador ou chame a API no formato OpenAI.{" "}
+          <strong className="font-semibold text-foreground">
+            Seu código não muda, só o endereço.
+          </strong>
         </p>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <AuthButtons size="lg" />
+        </div>
+
+        <Separator className="mt-11 mb-6 max-w-xl" />
+        <dl className="flex gap-8">
+          {facts.map((fact) => (
+            <div key={fact.label} className="flex flex-col-reverse">
+              <dt className="text-sm text-muted-foreground">{fact.label}</dt>
+              <dd className="text-3xl font-extrabold tracking-tight text-foreground">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
-      <div className="flex flex-col items-center gap-3 sm:flex-row">
-        <AuthButtons size="lg" />
-      </div>
-
-      <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground sm:gap-6">
-        <div className="flex items-center gap-2">
-          <GlobeIcon className="size-4 text-primary" />
-          <span>Sem instalação</span>
-        </div>
-        <div className="h-4 w-px bg-border" />
-        <div className="flex items-center gap-2">
-          <PlugIcon className="size-4 text-primary" />
-          <span>API OpenAI-compatível</span>
-        </div>
-        <div className="h-4 w-px bg-border" />
-        <div className="flex items-center gap-2">
-          <ActivityIcon className="size-4 text-primary" />
-          <span>100% gratuito</span>
-        </div>
+      <div className="min-w-0">
+        <HeroCodeDiff models={DEMO_MODELS} />
       </div>
     </section>
   );
