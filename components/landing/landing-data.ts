@@ -11,6 +11,14 @@ export const GITHUB_URL = `https://github.com/${GITHUB_REPO}`;
 export const VERCEL_DEPLOY_URL = `https://vercel.com/new/clone?repository-url=${GITHUB_URL}`;
 export const SPONSOR_URL = "https://github.com/sponsors/actus7";
 
+export const NAV_LINKS = [
+  { href: "#produto", label: "Produto" },
+  { href: "#roteamento", label: "Roteamento" },
+  { href: "#api", label: "API" },
+  { href: "#comparacao", label: "Comparação" },
+  { href: "#faq", label: "FAQ" },
+] as const;
+
 /** Providers cujo modelo-semente aparece nas animações, nesta ordem. */
 const DEMO_PROVIDER_IDS = ["groq", "deepseek", "mistral", "googleaistudio", "openrouter"] as const;
 
