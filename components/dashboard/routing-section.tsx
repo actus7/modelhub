@@ -15,6 +15,7 @@ import { toast } from "sonner";
 
 import { SuggestionPreview } from "@/components/dashboard/routing/suggestion-preview";
 import { TierCard } from "@/components/dashboard/routing/tier-card";
+import { ROUTING_TIERS } from "@/components/dashboard/routing/tiers";
 import {
   buildModelIndex,
   slotKey,
@@ -46,32 +47,7 @@ import type {
 } from "@/lib/contracts";
 import { scoreComplexity, type RoutingTier } from "@/server/lib/routing/complexity-scorer";
 
-const TIERS = [
-  {
-    id: "simple",
-    label: "Simples",
-    hint: "score 0–15",
-    description: "Perguntas diretas e bate-papo casual. Use o modelo mais barato aqui.",
-  },
-  {
-    id: "standard",
-    label: "Padrão",
-    hint: "score 16–40",
-    description: "Texto do dia a dia, código simples, resumos.",
-  },
-  {
-    id: "complex",
-    label: "Complexo",
-    hint: "score 41–65",
-    description: "Raciocínio multi-etapa, análise, contexto longo.",
-  },
-  {
-    id: "reasoning",
-    label: "Raciocínio",
-    hint: "score 66+",
-    description: "Matemática, lógica formal, planejamento profundo.",
-  },
-] as const;
+const TIERS = ROUTING_TIERS;
 
 const TASK_CATEGORIES = [
   { id: "coding", label: "Programação" },
