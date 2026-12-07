@@ -103,7 +103,7 @@
     "postcss": "8.5.33",
     "prettier": "^3.10.1",
     "prisma": "^7.10.1",
-    "shadcn": "^4.23.0",
+    "shadcn": "^4.24.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
     "vite": "^8.4.0",
