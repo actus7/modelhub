@@ -59,7 +59,7 @@
     "@codemirror/lang-css": "^6.3.1",
     "@codemirror/lang-html": "^6.4.12",
     "@codemirror/lang-javascript": "^6.2.5",
-    "@codemirror/lang-markdown": "^6.5.2",
+    "@codemirror/lang-markdown": "^6.5.3",
     "@neondatabase/auth": "0.7.0-beta",
     "@prisma/adapter-neon": "^7.10.1",
     "@prisma/client": "^7.10.1",
