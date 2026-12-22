@@ -63,7 +63,38 @@ jobs:
           else echo "::notice::OCR ainda sem os segredos OCR_LLM_URL e OCR_LLM_TOKEN neste repo; revisão pulada."; fi
 
       - name: Revisar com o OCR
+        id: ocr
+        continue-on-error: true
         if: steps.cfg.outputs.ok == 'true' && (github.event_name == 'pull_request' || steps.pr.outputs.same_repo == 'true')
+        uses: alibaba/open-code-review@b4f617a60f22ba6f158e41b7a3884681cac18ce0 # v1.15.0
+        with:
+          llm_url: ${{ secrets.OCR_LLM_URL }}
+          llm_auth_token: ${{ secrets.OCR_LLM_TOKEN }}
+          llm_model: ${{ vars.OCR_LLM_MODEL || 'coder' }}
+          llm_use_anthropic: ${{ vars.OCR_LLM_USE_ANTHROPIC || 'false' }}
+          language: Brazilian Portuguese (pt-BR)
+          background: >-
+            Escreva todos os comentários em português do Brasil.
+            Comente só problemas reais e acionáveis; não comente código que está correto.
+          route_severity_below: medium
+          effort: medium
+          max_tokens_budget: "3000000"
+          sticky_summary: "true"
+          incremental: "true"
+          checkpoint_range: "true"
+          full_review: ${{ github.event_name == 'issue_comment' && 'true' || 'false' }}
+          base_ref: ${{ steps.pr.outputs.base_ref }}
+          head_sha: ${{ steps.pr.outputs.head_sha }}
+          upload_artifacts: "false"
+          stream_progress: "true"
+
+      # O 9Router às vezes não responde a uma conexão vinda dos runners do GitHub; uma segunda tentativa resolve.
+      - name: Esperar antes da segunda tentativa
+        if: steps.ocr.outcome == 'failure'
+        run: sleep 60
+
+      - name: Revisar com o OCR (segunda tentativa)
+        if: steps.ocr.outcome == 'failure' && steps.cfg.outputs.ok == 'true' && (github.event_name == 'pull_request' || steps.pr.outputs.same_repo == 'true')
         uses: alibaba/open-code-review@b4f617a60f22ba6f158e41b7a3884681cac18ce0 # v1.15.0
         with:
           llm_url: ${{ secrets.OCR_LLM_URL }}
