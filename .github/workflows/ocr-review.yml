@@ -70,7 +70,11 @@ jobs:
           llm_auth_token: ${{ secrets.OCR_LLM_TOKEN }}
           llm_model: ${{ vars.OCR_LLM_MODEL || 'coder' }}
           llm_use_anthropic: ${{ vars.OCR_LLM_USE_ANTHROPIC || 'false' }}
-          language: Brazilian Portuguese
+          language: Brazilian Portuguese (pt-BR)
+          background: >-
+            Escreva todos os comentários em português do Brasil.
+            Comente só problemas reais e acionáveis; não comente código que está correto.
+          route_severity_below: medium
           effort: medium
           max_tokens_budget: "3000000"
           sticky_summary: "true"
