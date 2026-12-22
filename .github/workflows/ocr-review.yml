@@ -19,7 +19,9 @@ concurrency:
   group: >-
     ${{
       (github.event_name == 'pull_request'
-        || (github.event.issue.pull_request && startsWith(github.event.comment.body, '/open-code-review')))
+        || (github.event.issue.pull_request
+          && github.event.comment.author_association == 'OWNER'
+          && startsWith(github.event.comment.body, '/open-code-review')))
       && format('ocr-{0}', github.event.pull_request.number || github.event.issue.number)
       || format('noop-{0}', github.run_id)
     }}
