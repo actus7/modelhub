@@ -52,8 +52,16 @@ jobs:
           python3 -c 'import json; p=json.load(open("pr.json")); print("base_ref="+p["base"]["ref"]); print("head_sha="+p["head"]["sha"]); print("same_repo="+str(p["head"]["repo"]["full_name"]==p["base"]["repo"]["full_name"]).lower())' >> "$GITHUB_OUTPUT"
           rm -f pr.json
 
+      - name: Conferir se o OCR está configurado
+        id: cfg
+        env:
+          TEM_CHAVE: ${{ secrets.OCR_LLM_TOKEN != '' && secrets.OCR_LLM_URL != '' }}
+        run: |
+          if [ "$TEM_CHAVE" = true ]; then echo "ok=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::OCR ainda sem os segredos OCR_LLM_URL e OCR_LLM_TOKEN neste repo; revisão pulada."; fi
+
       - name: Revisar com o OCR
-        if: github.event_name == 'pull_request' || steps.pr.outputs.same_repo == 'true'
+        if: steps.cfg.outputs.ok == 'true' && (github.event_name == 'pull_request' || steps.pr.outputs.same_repo == 'true')
         uses: alibaba/open-code-review@b4f617a60f22ba6f158e41b7a3884681cac18ce0 # v1.15.0
         with:
           llm_url: ${{ secrets.OCR_LLM_URL }}
@@ -62,12 +70,12 @@ jobs:
           llm_use_anthropic: ${{ vars.OCR_LLM_USE_ANTHROPIC || 'false' }}
           language: Brazilian Portuguese
           effort: medium
-          max_tokens_budget: '3000000'
-          sticky_summary: 'true'
-          incremental: 'true'
-          checkpoint_range: 'true'
+          max_tokens_budget: "3000000"
+          sticky_summary: "true"
+          incremental: "true"
+          checkpoint_range: "true"
           full_review: ${{ github.event_name == 'issue_comment' && 'true' || 'false' }}
           base_ref: ${{ steps.pr.outputs.base_ref }}
           head_sha: ${{ steps.pr.outputs.head_sha }}
-          upload_artifacts: 'false'
-          stream_progress: 'true'
+          upload_artifacts: "false"
+          stream_progress: "true"
