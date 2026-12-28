@@ -66,7 +66,7 @@ jobs:
         id: ocr
         continue-on-error: true
         if: steps.cfg.outputs.ok == 'true' && (github.event_name == 'pull_request' || steps.pr.outputs.same_repo == 'true')
-        uses: alibaba/open-code-review@b4f617a60f22ba6f158e41b7a3884681cac18ce0 # v1.15.0
+        uses: alibaba/open-code-review@a4057fb8d401866eeb54b7317802fcff27d78b5c # v1.15.1
         with:
           llm_url: ${{ secrets.OCR_LLM_URL }}
           llm_auth_token: ${{ secrets.OCR_LLM_TOKEN }}
@@ -95,7 +95,7 @@ jobs:
 
       - name: Revisar com o OCR (segunda tentativa)
         if: steps.ocr.outcome == 'failure' && steps.cfg.outputs.ok == 'true' && (github.event_name == 'pull_request' || steps.pr.outputs.same_repo == 'true')
-        uses: alibaba/open-code-review@b4f617a60f22ba6f158e41b7a3884681cac18ce0 # v1.15.0
+        uses: alibaba/open-code-review@a4057fb8d401866eeb54b7317802fcff27d78b5c # v1.15.1
         with:
           llm_url: ${{ secrets.OCR_LLM_URL }}
           llm_auth_token: ${{ secrets.OCR_LLM_TOKEN }}
