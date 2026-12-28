@@ -68,8 +68,8 @@ importers:
         specifier: ^0.19.1
         version: 0.19.1
       lucide-react:
-        specifier: ^1.82.0
-        version: 1.82.0(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^1.96.0
+        version: 1.96.0(@types/react@19.3.3)(react@19.3.1)
       mermaid:
         specifier: ^13.0.0
         version: 13.0.0
@@ -527,8 +527,8 @@ packages:
   '@better-fetch/fetch@1.3.3':
     resolution: {integrity: sha512-U6SlDt/GUWtK2JAxS/NhdoYTEim+EL1G5byz2TUj83KjLZBUpYzb5SmX0aXaCnbGkAjFKnV/o/0+cyXMbEcqqg==}
 
-  '@bramus/specificity@2.4.6':
-    resolution: {integrity: sha512-ehaDN0FslKvgpagkz74OxIHfQoqsHTAUkU2UdJsk9b3nyMgmXAc0pVm5gtyHX+0ltpbrKFEBsFiXIuSairsttA==}
+  '@bramus/specificity@2.4.7':
+    resolution: {integrity: sha512-W0doWyFTlTqNUJffTNHIO7BP4e8rEDDGCvmjJOcFMl4yQH31PQ1O+01wxKwm+FEcb1ToUdtW14F4ffycrpV2kg==}
     hasBin: true
 
   '@captchafox/react@1.11.0':
@@ -3992,8 +3992,8 @@ packages:
     resolution: {integrity: sha512-vePst2VLTSqPglW7Q98VwFpGiGpOHTyXIo81MO5VyLecA5zMbZw/P/V1vmwD1jksa2iJpn/YkDrJ3XhTfzUyhQ==}
     engines: {node: '>=18'}
 
-  core-js@3.51.0:
-    resolution: {integrity: sha512-7bDKx/5jm5MxzsXxc93g6Z2+4ZsuT/MddrfRmTDJNAkWsYWHU8EVNEsBiIEWnMAMCHMmRfUEjkuo3jeNBOIHRw==}
+  core-js@3.52.0:
+    resolution: {integrity: sha512-mlIMGqd1XxzbdIJzEYnhj5V/z4ciyZ4V4xsw13z2ZINqviuET66XPGcqsUIWd4pcu7DIc9Ar/p9iwZV6PNDviA==}
 
   core-util-is@1.0.3:
     resolution: {integrity: sha512-ZQBvi1DcpJ4GDqanjucZ2Hj3wEO5pZDS89BWbkcrvdxksJorwUDDZamX9ldFkp9aw2lmBDLgkObEA4DWNJ9FYQ==}
@@ -5362,8 +5362,8 @@ packages:
   lowlight@3.3.0:
     resolution: {integrity: sha512-0JNhgFoPvP6U6lE/UdVsSq99tn6DhjjpAj5MxG49ewd2mOBVtwWYIT8ClyABhq198aXXODMU6Ox8DrGy/CpTZQ==}
 
-  lru-cache@11.6.0:
-    resolution: {integrity: sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==}
+  lru-cache@11.6.6:
+    resolution: {integrity: sha512-Heyr7jU6mBSH7OHibrSrq9YqnGbWmIoYpJgGwhht+5bKBRHK1yPNf/OFk+1MnWTewID1IoALBqctcte5zvu/Kw==}
     engines: {node: 20 || >=22}
 
   lru-cache@5.1.1:
@@ -5378,8 +5378,8 @@ packages:
     peerDependencies:
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  lucide-react@1.82.0:
-    resolution: {integrity: sha512-6jSApJxVZnyOGO5q7ygxiaVmzt87OtkfzpU5aD14ph32W78hBtmwEkVj2ehGyhfEynSM6TEEnFhPq24QhSOz6g==}
+  lucide-react@1.96.0:
+    resolution: {integrity: sha512-ctA7nWIg+xWPGZZDZbvoQuwelmaE0jFLu4NDujKRCLvIH49gV7K/IC0ed+B45YeKo3Gxkd7cEnbups/9k07hhw==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -5673,8 +5673,8 @@ packages:
       sass:
         optional: true
 
-  node-abi@3.104.0:
-    resolution: {integrity: sha512-J2lVAHTQ8v1J7hl2k1eX70d/Fm+HE1EyUes2dOew59JgBlAW6NB7DABI8kdrgRPehhepJd18p1ivekA8BF7AOg==}
+  node-abi@3.107.0:
+    resolution: {integrity: sha512-9rVZaxaRpY989jQiFYX0MApfv+WClSEQRf3iVk0fDCRmXLvhDhs8JxY0pW7YZZTkuTFeTpteCUAYWnx23w4IBA==}
     engines: {node: '>=10'}
 
   node-exports-info@1.6.2:
@@ -6555,11 +6555,11 @@ packages:
     resolution: {integrity: sha512-LgO3D9yZJjApUiuUfl9iFAwrtaX4+lok3wJIqttGoKCHlWUqHqbQpnxCf82L8FjgKsh4iGo78hqJwgL8F6To2A==}
     engines: {node: '>=14.0.0'}
 
-  tldts-core@7.6.9:
-    resolution: {integrity: sha512-Zg/E+Ea4gdr/IyTKRb6oZIR5e5DmtHZxwaYZTd1reO0zF68TgmFBbBlVmmewzmT+qpFZ9U9jKKR/eLlThcBhjQ==}
+  tldts-core@7.6.10:
+    resolution: {integrity: sha512-vzgx1/xfJPXPeq9CsQn1iWvAAlwRiMuy62EXUNo8Sxgb5T2BHKhSt0uFLmx0OCTIECZS5qwaRz1IdolM4UneRA==}
 
-  tldts@7.6.9:
-    resolution: {integrity: sha512-+fZ1JHVP1v8QVngQV2sh6E3gajCG6xB3rw8gteAud/JzE7zQn8THIA44Dtgz5maH7sjXpc6MHa5d7Q3QWBlCiQ==}
+  tldts@7.6.10:
+    resolution: {integrity: sha512-wtF8fVtodOhD/V/JmDIE9HrE1y6tTaLWlCQXHiJ3C7dMEMQqd6QPVMnY4zHlYaLwHZ27vrNSMkb2HAGgPobH7Q==}
     hasBin: true
 
   to-regex-range@5.0.1:
@@ -7032,7 +7032,7 @@ snapshots:
       '@csstools/css-color-parser': 4.2.8(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-tokenizer': 4.0.3
-      lru-cache: 11.6.0
+      lru-cache: 11.6.6
     optional: true
 
   '@asamuzakjp/dom-selector@8.3.2':
@@ -7040,7 +7040,7 @@ snapshots:
       bidi-js: 1.1.0
       css-tree: 3.2.1
       is-potential-custom-element-name: 1.0.1
-      lru-cache: 11.6.0
+      lru-cache: 11.6.6
     optional: true
 
   '@babel/code-frame@7.29.17':
@@ -7449,7 +7449,7 @@ snapshots:
 
   '@better-fetch/fetch@1.3.3': {}
 
-  '@bramus/specificity@2.4.6':
+  '@bramus/specificity@2.4.7':
     dependencies:
       css-tree: 3.2.1
     optional: true
@@ -9969,7 +9969,7 @@ snapshots:
   '@triplit/db@1.1.10(better-sqlite3@12.8.0)(typescript@5.9.3)':
     dependencies:
       '@triplit/logger': 0.0.3(typescript@5.9.3)
-      core-js: 3.51.0
+      core-js: 3.52.0
       elen: 1.0.10
       nanoid: 5.1.16
       sorted-btree: 1.8.1
@@ -10864,7 +10864,7 @@ snapshots:
 
   copy-anything@4.1.5: {}
 
-  core-js@3.51.0: {}
+  core-js@3.52.0: {}
 
   core-util-is@1.0.3: {}
 
@@ -12204,7 +12204,7 @@ snapshots:
     dependencies:
       '@asamuzakjp/css-color': 6.0.7
       '@asamuzakjp/dom-selector': 8.3.2
-      '@bramus/specificity': 2.4.6
+      '@bramus/specificity': 2.4.7
       '@csstools/css-syntax-patches-for-csstree': 1.1.17(css-tree@3.2.1)
       '@exodus/bytes': 1.16.0(@noble/hashes@2.2.0)
       css-tree: 3.2.1
@@ -12212,7 +12212,7 @@ snapshots:
       decimal.js: 10.6.0
       html-encoding-sniffer: 6.0.0(@noble/hashes@2.2.0)
       is-potential-custom-element-name: 1.0.1
-      lru-cache: 11.6.0
+      lru-cache: 11.6.6
       parse5: 8.1.1
       saxes: 6.0.0
       symbol-tree: 3.2.4
@@ -12381,7 +12381,7 @@ snapshots:
       devlop: 1.1.0
       highlight.js: 11.11.1
 
-  lru-cache@11.6.0:
+  lru-cache@11.6.6:
     optional: true
 
   lru-cache@5.1.1:
@@ -12394,7 +12394,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  lucide-react@1.82.0(@types/react@19.3.3)(react@19.3.1):
+  lucide-react@1.96.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
@@ -12950,7 +12950,7 @@ snapshots:
       - '@types/node'
       - babel-plugin-macros
 
-  node-abi@3.104.0:
+  node-abi@3.107.0:
     dependencies:
       semver: 7.8.6
     optional: true
@@ -13200,7 +13200,7 @@ snapshots:
       minimist: 1.2.8
       mkdirp-classic: 0.5.3
       napi-build-utils: 2.0.0
-      node-abi: 3.104.0
+      node-abi: 3.107.0
       pump: 3.0.4
       rc: 1.2.8
       simple-get: 4.0.1
@@ -14074,12 +14074,12 @@ snapshots:
 
   tinyrainbow@3.2.0: {}
 
-  tldts-core@7.6.9:
+  tldts-core@7.6.10:
     optional: true
 
-  tldts@7.6.9:
+  tldts@7.6.10:
     dependencies:
-      tldts-core: 7.6.9
+      tldts-core: 7.6.10
     optional: true
 
   to-regex-range@5.0.1:
@@ -14088,7 +14088,7 @@ snapshots:
 
   tough-cookie@6.1.1:
     dependencies:
-      tldts: 7.6.9
+      tldts: 7.6.10
     optional: true
 
   tr46@6.0.0:
